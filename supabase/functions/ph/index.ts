@@ -52,18 +52,27 @@ Deno.serve(async (req: Request) => {
     return json({ error: "bad_upstream_json" }, 502);
   }
 
-  const videos = (raw?.videos ?? []).map((v: any) => ({
-    id: v.video_id,
-    title: v.title ?? "",
-    thumb: v.thumb ?? v.default_thumb ?? "",
-    duration: v.duration ?? "",
-    views: v.views ?? 0,
-    rating: v.rating ?? 0,
-    date: v.publish_date ?? "",
-    tags: (v.tags ?? []).map((t: any) => t.tag_name).filter(Boolean).slice(0, 12),
-  })).filter((v: any) => v.id && v.thumb);
+  const videos = (raw?.videos ?? []).map((v: any) => {
+    const candidates = [
+      v.thumb,
+      v.default_thumb,
+      ...(Array.isArray(v.thumbs) ? v.thumbs.map((item: any) => typeof item === "string" ? item : item?.src ?? item?.url ?? item?.thumb) : []),
+    ].filter((value: any) => typeof value === "string" && /^https?:\\/\\//i.test(value));
+    return {
+      id: v.video_id,
+      title: v.title ?? "",
+      thumb: candidates[0] ?? "",
+      thumbs: [...new Set(candidates)].slice(0, 5),
+      duration: v.duration ?? "",
+      views: v.views ?? 0,
+      rating: v.rating ?? 0,
+      date: v.publish_date ?? "",
+      tags: (v.tags ?? []).map((t: any) => t.tag_name).filter(Boolean).slice(0, 12),
+    };
+  }).filter((v: any) => v.id);
 
   return json({ videos, page, ordering }, 200, {
-    "Cache-Control": "public, max-age=300, s-maxage=900",
+    "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+    "Pragma": "no-cache",
   });
 });
