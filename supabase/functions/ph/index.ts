@@ -7,7 +7,8 @@ const ALLOWED_SORTS = ["newest", "mostviewed", "top rated", "featured"];
 const CORS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
-  "Access-Control-Allow-Headers": "content-type",
+  "Access-Control-Allow-Headers": "apikey, authorization, x-client-info, content-type",
+  "Access-Control-Max-Age": "86400",
 };
 
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
@@ -17,7 +18,7 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
   });
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
 
   const p = new URL(req.url).searchParams;
