@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="Pulse – eine übersichtliche Videosuche.">
+<title>Pulse — Discover</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23090a0d'/%3E%3Cpath d='M13 34h10l7-17 10 31 7-14h5' fill='none' stroke='%23ff8b45' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#111319;--panel2:#171a22;--line:#252a35;--muted:#9299a8;--text:#f4f5f7;--accent:#ff8b45;--accent2:#ffb36b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#29202a 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1320px;margin:auto;padding:0 28px}
+header{height:78px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;position:sticky;top:0;z-index:10;background:#090a0de8;backdrop-filter:blur(18px)}
+.nav{display:flex;align-items:center;justify-content:space-between;width:100%}.brand{display:flex;gap:11px;align-items:center;font-size:21px;font-weight:800;letter-spacing:-.8px}.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#ffb36b,#f26a36);display:grid;place-items:center;color:#16100c;font-size:19px;font-weight:900;box-shadow:0 5px 22px #ff8b4530}.brand span:last-child{color:var(--accent)}
+.nav-note{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.hero{padding:68px 0 34px;max-width:800px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent2);font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent)}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.055em;margin:16px 0 15px;font-weight:820}h1 em{font-style:normal;color:var(--accent)}.intro{color:var(--muted);font-size:16px;max-width:580px;margin:0}
+.searchbar{display:flex;gap:10px;margin-top:30px;max-width:760px}.searchbox{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 17px;flex:1;min-width:0;height:58px}.searchbox:focus-within{border-color:#ff8b4580;box-shadow:0 0 0 3px #ff8b4512}.searchbox svg{color:var(--muted);flex:none}.searchbox input{border:0;outline:0;background:transparent;color:var(--text);width:100%;min-width:0}.searchbox input::placeholder{color:#717887}.primary{border:0;border-radius:13px;padding:0 25px;background:linear-gradient(135deg,#ffad68,#f2763d);color:#1c1009;font-weight:800;box-shadow:0 8px 24px #ff8b4522}.primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.filters{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:32px 0 18px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:13px}.tab.active{background:#ff8b4517;border-color:#ff8b4540;color:var(--accent2);font-weight:700}.sort{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:#c7cbd4;padding:9px 12px;outline:none}
+.status{color:var(--muted);font-size:13px;margin:15px 0 18px;min-height:20px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 17px}.video{min-width:0}.thumb{position:relative;aspect-ratio:16/9;background:var(--panel2);border-radius:13px;overflow:hidden;border:1px solid #ffffff0b;cursor:pointer}.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s,opacity .2s}.video:hover .thumb img{transform:scale(1.045);opacity:.85}.duration{position:absolute;right:9px;bottom:9px;padding:3px 7px;border-radius:6px;background:#050609d9;color:#fff;font-size:11px;font-weight:700}.play{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s}.play span{width:46px;height:46px;border-radius:50%;background:#ff8b45ed;color:#1b1009;display:grid;place-items:center;font-size:18px;padding-left:3px}.video:hover .play{opacity:1}.video h3{font-size:14px;line-height:1.4;margin:10px 0 5px;font-weight:680;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}.empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:16px;padding:55px 20px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.more-wrap{display:flex;justify-content:center;padding:35px 0 70px}.secondary{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 22px;font-weight:650}.secondary:hover{border-color:#ff8b4570}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#737b89;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.overlay{position:fixed;inset:0;background:#030406eF;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.overlay.show{display:flex}.modal{width:min(500px,100%);background:#141720;border:1px solid #ffffff1c;border-radius:20px;padding:30px;box-shadow:0 25px 100px #0009}.modal h2{margin:0 0 10px;font-size:25px;letter-spacing:-.04em}.modal p{color:#aab0bd;margin:0 0 22px}.modal-actions{display:flex;gap:10px}.modal-actions button{height:46px;flex:1}.age-small{font-size:11px;color:#747c8a;margin-top:16px}
+.player-modal{width:min(1050px,100%);padding:12px;background:#111319;border:1px solid #ffffff1c;border-radius:16px}.player-head{display:flex;justify-content:space-between;align-items:center;padding:5px 7px 12px;gap:12px}.player-head strong{font-size:14px}.close{background:#252a35;color:white;border:0;border-radius:9px;width:34px;height:34px;font-size:20px}.player-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#050609}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.shell{padding:0 17px}.hero{padding:48px 0 25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 12px}.filters{align-items:flex-start;flex-direction:column}.sort{width:100%}.searchbar{gap:8px}.primary{padding:0 17px}.nav-note{display:none}}@media(max-width:420px){.searchbar{flex-direction:column}.searchbox,.primary{height:52px}.grid{gap:17px 10px}.video h3{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav"><div class="brand"><div class="mark">P</div><div>pulse<span>.</span></div></div><div class="nav-note">DISCOVER · SEARCH · WATCH</div></div></header>
+<main class="shell">
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span> Dein Video-Feed</div>
+<h1>Find your next<br><em>favorite.</em></h1>
+<p class="intro">Durchsuche aktuelle Videos und entdecke Inhalte nach deinen Interessen. Schnell, übersichtlich und ohne Umwege.</p>
+<form class="searchbar" id="searchForm"><label class="searchbox"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="query" type="search" maxlength="60" placeholder="Wonach suchst du?" autocomplete="off"></label><button class="primary" type="submit">Suchen</button></form>
+</section>
+<section>
+<div class="filters"><div class="tabs" id="tabs"><button class="tab active" data-sort="newest">Neueste</button><button class="tab" data-sort="mostviewed">Meistgesehen</button><button class="tab" data-sort="top rated">Top bewertet</button><button class="tab" data-sort="featured">Featured</button></div><select class="sort" id="sortSelect" aria-label="Sortierung"><option value="newest">Neueste zuerst</option><option value="mostviewed">Meistgesehen</option><option value="top rated">Top bewertet</option><option value="featured">Featured</option></select></div>
+<div class="status" id="status" aria-live="polite">Lade Videos …</div>
+<div class="grid" id="grid"><div class="empty"><strong>Pulse wird gestartet …</strong> Einen Moment bitte.</div></div>
+<div class="more-wrap"><button class="secondary" id="more" hidden>Mehr laden</button></div>
+</section>
+</main>
+<footer><div class="shell foot"><span>© <span id="year"></span> Pulse</span><span>Externe Inhalte werden von ihren jeweiligen Anbietern bereitgestellt.</span></div></footer>
+<div class="overlay show" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle"><div class="modal"><div class="eyebrow"><span class="dot"></span> Altersbeschränkter Bereich</div><h2 id="ageTitle">Bist du mindestens 18 Jahre alt?</h2><p>Diese Website kann Inhalte für Erwachsene anzeigen. Bitte bestätige, dass du mindestens 18 Jahre alt bist und solche Inhalte an deinem Standort ansehen darfst.</p><div class="modal-actions"><button class="primary" id="confirmAge">Ja, weiter</button><button class="secondary" id="leave">Nein</button></div><div class="age-small">Mit „Ja, weiter“ bestätigst du deine Volljährigkeit. Diese Abfrage ist eine einfache Zugangsschranke und keine verlässliche Altersprüfung.</div></div></div>
+<div class="overlay" id="player" role="dialog" aria-modal="true"><div class="player-modal"><div class="player-head"><strong id="playerTitle">Video</strong><button class="close" id="closePlayer" aria-label="Schließen">×</button></div><iframe class="player-frame" id="frame" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Video-Player"></iframe></div></div>
+<script>
+(() => {
+  const API = "https://eopvkwhcgznvubesaszv.supabase.co/functions/v1/ph";
+  const API_KEY = "sb_publishable_d3hVgDqwTuB63BtfumPwoQ_ngy2ig_c";
+  const grid = document.getElementById("grid");
+  const status = document.getElementById("status");
+  const more = document.getElementById("more");
+  const query = document.getElementById("query");
+  const sortSelect = document.getElementById("sortSelect");
+  let page = 1, sort = "newest", busy = false, term = "";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const gate = document.getElementById("ageGate");
+  if (sessionStorage.getItem("pulse-adult-confirmed") === "yes") gate.classList.remove("show");
+  document.getElementById("confirmAge").addEventListener("click", () => {
+    sessionStorage.setItem("pulse-adult-confirmed", "yes");
+    gate.classList.remove("show");
+    load(true);
+  });
+  document.getElementById("leave").addEventListener("click", () => {
+    document.body.innerHTML = '<main style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;color:#f4f5f7;font:16px system-ui"><div><h1>Zugriff beendet</h1><p style="color:#9299a8">Du kannst diese Seite jetzt schließen.</p></div></main>';
+  });
+  document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault(); term = query.value.trim(); load(true);
+  });
+  sortSelect.addEventListener("change", () => setSort(sortSelect.value));
+  document.getElementById("tabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-sort]"); if (b) setSort(b.dataset.sort);
+  });
+  function setSort(value) {
+    sort = value; sortSelect.value = value;
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.sort === value));
+    load(true);
+  }
+  more.addEventListener("click", () => load(false));
+
+  function safeText(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function card(v) {
+    const title = safeText(v.title || "Video");
+    const thumb = /^https?:\/\//i.test(v.thumb || "") ? v.thumb : "";
+    const id = String(v.id || "").replace(/[^a-zA-Z0-9_-]/g, "");
+    if (!id || !thumb) return "";
+    const views = Number(v.views);
+    const viewText = Number.isFinite(views) && views > 0 ? views.toLocaleString("de-DE") + " Aufrufe" : "";
+    const rating = v.rating ? safeText(v.rating) + " Bewertung" : "";
+    return '<article class="video"><div class="thumb" role="button" tabindex="0" data-id="' + id + '" data-title="' + title.replace(/"/g,"&quot;") + '"><img loading="lazy" src="' + safeText(thumb) + '" alt="" referrerpolicy="no-referrer"><span class="duration">' + safeText(v.duration || "") + '</span><span class="play"><span>▶</span></span></div><h3>' + title + '</h3><div class="meta">' + [viewText,rating].filter(Boolean).join(" · ") + '</div></article>';
+  }
+  async function load(reset) {
+    if (busy) return;
+    if (reset) { page = 1; grid.innerHTML = ""; more.hidden = true; }
+    busy = true; status.textContent = "Suche läuft …";
+    try {
+      const url = new URL(API);
+      url.searchParams.set("q", term); url.searchParams.set("sort", sort); url.searchParams.set("page", String(page));
+      const response = await fetch(url, {headers: {"apikey": API_KEY, "Accept":"application/json"}});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      const videos = Array.isArray(data.videos) ? data.videos : [];
+      const markup = videos.map(card).join("");
+      if (reset && !markup) grid.innerHTML = '<div class="empty"><strong>Keine Treffer gefunden</strong>Versuche einen anderen Suchbegriff.</div>';
+      else if (markup) grid.insertAdjacentHTML("beforeend", markup);
+      status.textContent = videos.length ? (term ? "Ergebnisse für „" + term + "“" : "Aktuelle Videos") + " · Seite " + page : (page === 1 ? "Keine Videos verfügbar." : "Keine weiteren Ergebnisse.");
+      more.hidden = videos.length === 0 || videos.length < 1;
+      if (videos.length) { more.hidden = false; page += 1; }
+    } catch (err) {
+      status.textContent = "Die Videos konnten gerade nicht geladen werden.";
+      if (reset) grid.innerHTML = '<div class="empty"><strong>Verbindung fehlgeschlagen</strong>Bitte versuche es später erneut.</div>';
+      console.error("Pulse API:", err);
+    } finally { busy = false; }
+  }
+  function openVideo(id, title) {
+    document.getElementById("playerTitle").textContent = title || "Video";
+    document.getElementById("frame").src = "https://www.pornhub.com/embed/" + encodeURIComponent(id);
+    document.getElementById("player").classList.add("show");
+  }
+  grid.addEventListener("click", e => {
+    const item = e.target.closest("[data-id]"); if (item) openVideo(item.dataset.id, item.dataset.title);
+  });
+  grid.addEventListener("keydown", e => {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-id]")) { e.preventDefault(); openVideo(e.target.dataset.id, e.target.dataset.title); }
+  });
+  function closePlayer() { document.getElementById("player").classList.remove("show"); document.getElementById("frame").src = "about:blank"; }
+  document.getElementById("closePlayer").addEventListener("click", closePlayer);
+  document.getElementById("player").addEventListener("click", e => { if (e.target.id === "player") closePlayer(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closePlayer(); });
+  if (!gate.classList.contains("show")) load(true);
+})();
+</script>
+</body>
+</html>
