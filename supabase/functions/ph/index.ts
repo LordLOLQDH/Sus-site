@@ -57,7 +57,7 @@ Deno.serve(async (req: Request) => {
       v.thumb,
       v.default_thumb,
       ...(Array.isArray(v.thumbs) ? v.thumbs.map((item: any) => typeof item === "string" ? item : item?.src ?? item?.url ?? item?.thumb) : []),
-    ].filter((value: any) => typeof value === "string" && /^https?:\\/\\//i.test(value));
+    ].filter((value: any) => typeof value === "string" && /^https?:\/\//i.test(value));
     return {
       id: v.video_id,
       title: v.title ?? "",
